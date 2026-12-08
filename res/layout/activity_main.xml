@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/app_name"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:textSize="32sp"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="A home screen widget that mirrors your notification shade."
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium"
+            android:fontFamily="google-sans-medium" />
+
+        <TextView
+            android:id="@+id/step1_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="1. Turn on notification access for Notification Shade Widget. If the switch is greyed out, do step 2 first, then come back to this one." />
+
+        <Button
+            android:id="@+id/btn_access"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Open notification access" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="2. Only if the switch was greyed out: on the App info screen, tap the ⋮ menu (top right), choose Allow restricted settings, confirm, then repeat step 1." />
+
+        <Button
+            android:id="@+id/btn_appinfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Open App info" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="3. Add the widget. You can also long-press your home screen, tap Widgets and find Notification Shade Widget. Long-press the widget once placed to resize it." />
+
+        <Button
+            android:id="@+id/btn_widget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Add widget to home screen" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="See the full notification"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="A notification with more to show has a small arrow. Tap the arrow to open the notification and see all of it: the full text and any picture. A chat with one person shows all its unread messages. A channel or group shows its newest message in full. Tap the arrow again to close it." />
+
+        <com.notificationshadewidget.app.ExpandDemoView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Background"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Off: the widget is slightly see-through, so your wallpaper shows behind it. On: the widget is completely solid." />
+
+        <Switch
+            android:id="@+id/switch_solid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="56dp"
+            android:text="Solid background"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Reply and other buttons"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Shows each notification's own buttons, such as Reply, Mark as read or Archive. As in the shade, they appear once you open a notification with its arrow. Reply opens a small box to type in, because a widget can't hold a keyboard box itself." />
+
+        <com.notificationshadewidget.app.ActionsDemoView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
+        <Switch
+            android:id="@+id/switch_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="56dp"
+            android:text="Show action buttons"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Delete from the widget"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="When a group is expanded, each notification in it gets an X. Notifications that stand on their own show their X right away. Tap the X to delete that notification from the widget and from your notification shade. Deleting the last one removes the whole group." />
+
+        <com.notificationshadewidget.app.DemoView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
+        <Switch
+            android:id="@+id/switch_dismiss"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="56dp"
+            android:text="Show delete buttons"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Medium" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Apps in the widget"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large"
+            android:fontFamily="google-sans" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Choose which apps show their notifications in the widget. Every app with notifications turned on is included until you uncheck it. Unchecked apps still appear in your notification shade." />
+
+        <Button
+            android:id="@+id/btn_apps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Choose apps" />
+
+        <TextView
+            android:id="@+id/apps_status"
+            android:layout_marginBottom="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Small" />
+    </LinearLayout>
+</ScrollView>

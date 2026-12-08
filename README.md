@@ -1,0 +1,76 @@
+# Notification Shade Widget
+
+A home screen widget for Android that shows your notification shade without pulling it down. Same notifications, same order, same groups. Tap one and it opens exactly as it would from the shade.
+
+Works on Android 14 and newer. Built for Android 17 and tested on a Pixel 10 Pro.
+
+[Download the latest version](../../releases/latest/download/NotificationShadeWidget.apk) · [All releases](../../releases)
+
+## Pictures
+
+| | | |
+|:-:|:-:|:-:|
+| <img src="docs/images/1-home-screen.png" width="240" alt="The widget on a home screen, slightly see-through, showing a chat, a group, and transit, weather and delivery notifications"> | <img src="docs/images/2-full-notification.png" width="240" alt="A notification opened with its arrow, showing the full text, a picture and its buttons"> | <img src="docs/images/3-reply.png" width="240" alt="The small reply box over the home screen, with a message being typed"> |
+| On the home screen | A notification opened in full | Replying without leaving the home screen |
+| <img src="docs/images/4-solid-light.png" width="240" alt="The widget in light mode with a solid background and delete buttons"> | <img src="docs/images/5-settings.png" width="240" alt="The app's settings screen"> | <img src="docs/images/6-choose-apps.png" width="240" alt="The Choose apps screen with a search box and a checkbox for each app"> |
+| Light mode, solid background, delete buttons on | Settings | Choosing which apps appear |
+
+These pictures are drawings of the app made for this page. The apps, people and messages in them are made up.
+
+## Why it exists
+
+The notification shade sits one swipe away, and that swipe adds up. Checking what came in means pulling the shade down and pushing it back up, many times a day.
+
+This widget started as a personal project for one Pixel phone, with a single rule: the home screen should show exactly what the shade shows. Not a summary. Not a list sorted some other way. The same cards, in the same order, opening the same way. Every version since has been tested by holding the widget up against the real shade and fixing whatever didn't match.
+
+## Who it's for
+
+- People who follow busy chats and news channels and want the latest at a glance.
+- Anyone using a large phone, a foldable or a tablet, where the top edge of the screen is a stretch for one hand.
+- People who find the swipe down from the very top of the screen awkward or hard. A tap on the home screen is easier.
+- Phones that spend the day on a stand or a desk, where a glance beats picking the phone up.
+- Anyone who wants a calmer home screen. Apps you uncheck stay out of the widget while still showing in the real shade.
+
+## What it does
+
+- Shows every notification in the shade, in the shade's order: calls, priority conversations, conversations, alerting, then silent.
+- Groups show as one card with a count and an arrow. Tap the arrow to expand or collapse the group, or tap its header to open the app.
+- Pixel's Promotions, News, Social and Recommendations bundles are grouped the same way.
+- Tapping a notification opens it. If the shade would clear it on tap, the widget clears it too.
+- A notification with more to show has a small arrow. Tap it to see the full text and any picture. A chat with one person shows all its unread messages. A channel or group shows only its newest message in full, so a busy news channel doesn't bury it under hours of older posts.
+- Colors come from your wallpaper (Material You), and light and dark mode follow your phone.
+
+These are off until you turn them on in the app:
+
+- Solid background, for a widget that isn't see-through.
+- Action buttons, such as Reply, Mark as read or Archive, on an opened notification. Reply opens a small box to type in, because Android doesn't allow a text box inside a widget.
+- Delete buttons. Every notification the shade lets you clear gets a small X. Deleting it removes it from the shade too.
+
+And one more setting, "Choose apps", lists every app with notifications turned on, with a search box at the top. All of them start checked. Uncheck an app to keep it out of the widget.
+
+## Install
+
+1. Download [`NotificationShadeWidget.apk`](../../releases/latest/download/NotificationShadeWidget.apk) on your phone and open it. If asked, allow installs from your browser or Files app, then tap Install. If Play Protect warns about an unknown app, choose to install anyway.
+2. Open Notification Shade Widget and tap "Open notification access", then turn it on.
+3. If that switch is greyed out, go back and tap "Open App info". Tap the ⋮ menu in the top right, choose "Allow restricted settings", confirm, then repeat step 2.
+4. Tap "Add widget to home screen". Long-press the widget to resize it.
+
+To update, install the newer APK over the old one. Your settings and widget stay in place.
+
+## What it doesn't do
+
+- Music and video players aren't shown. Android puts them in Quick Settings rather than the notification list.
+- Android hides one-time passcodes from apps like this one, so 2FA codes show as hidden.
+- Notifications with fully custom layouts show as plain title and text.
+- The widget shows what each app writes in its notification. Some chat apps briefly post a placeholder such as "Message" or "Photo" before the real text arrives, and the widget shows that placeholder too.
+- The see-through background can't blur the wallpaper the way the real shade does. Android doesn't let widgets do that.
+
+## Privacy
+
+The app reads your notifications only to draw the widget. It has no internet permission, so nothing it reads can leave your phone. It also reads the list of installed apps, which the "Choose apps" screen needs. Only install the APK from this page or from someone you trust.
+
+## Building from source
+
+`build.sh` builds the APK with `aapt`, `javac`, `dx`, `zipalign` and `apksigner`. It expects Android platform jars at `/opt/asdk/android-34.jar` (resource linking) and `/opt/asdk/android-37.jar` (compiling), and a signing keystore at `release.keystore`, which is not included in this repository.
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
