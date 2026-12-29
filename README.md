@@ -8,12 +8,16 @@ Works on Android 14 and newer. Built for Android 17 and tested on a Pixel 10 Pro
 
 ## Pictures
 
+<p align="center"><img src="docs/images/hero.png" alt="Two phones with the widget on their home screens, one in dark mode and one in light mode" width="800"></p>
+
 | | | |
 |:-:|:-:|:-:|
-| <img src="docs/images/1-home-screen.png" width="240" alt="The widget on a home screen, slightly see-through, showing a chat, a group, and transit, weather and delivery notifications"> | <img src="docs/images/2-full-notification.png" width="240" alt="A notification opened with its arrow, showing the full text, a picture and its buttons"> | <img src="docs/images/3-reply.png" width="240" alt="The small reply box over the home screen, with a message being typed"> |
-| On the home screen | A notification opened in full | Replying without leaving the home screen |
-| <img src="docs/images/4-solid-light.png" width="240" alt="The widget in light mode with a solid background and delete buttons"> | <img src="docs/images/5-settings.png" width="240" alt="The app's settings screen"> | <img src="docs/images/6-choose-apps.png" width="240" alt="The Choose apps screen with a search box and a checkbox for each app"> |
-| Light mode, solid background, delete buttons on | Settings | Choosing which apps appear |
+| <img src="docs/images/home-screen.png" width="230" alt="The widget on a home screen, slightly see-through, showing two chats, a doorbell alert, a mail group, a calendar reminder and a news bundle"> | <img src="docs/images/full-notification.png" width="230" alt="A delivery notification opened with its arrow, showing the full text, a picture and its buttons"> | <img src="docs/images/group-open.png" width="230" alt="A chat app's group opened to show three conversations, each with a delete button"> |
+| On the home screen | A notification opened in full | A group opened,<br>delete buttons on |
+| <img src="docs/images/reply.png" width="230" alt="The small reply box over the home screen, with a message being typed"> | <img src="docs/images/solid-light.png" width="230" alt="The widget in light mode with a solid background and delete buttons"> | <img src="docs/images/choose-apps.png" width="230" alt="The Choose apps screen with a search box and a checkbox for each app"> |
+| Replying without leaving<br>the home screen | Light mode, solid background,<br>delete buttons on | Choosing which apps appear |
+
+<p align="center"><img src="docs/images/settings.png" alt="The app's settings screen from top to bottom, shown on three phones" width="800"><br>Settings, from top to bottom</p>
 
 These pictures are drawings of the app made for this page. The apps, people and messages in them are made up.
 
