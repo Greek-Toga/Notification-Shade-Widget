@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Builds Notification Shade Widget without Gradle: aapt (resources), javac, dx, zipalign, apksigner.
+# Needs SIGN_KS, SIGN_PASS and SIGN_ALIAS environment variables (the release keystore is not in this repository).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -25,15 +26,10 @@ echo "== package"
 zipalign -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 echo "== sign"
+: "${SIGN_KS:?set SIGN_KS to the release keystore}" "${SIGN_PASS:?}" "${SIGN_ALIAS:?}"
 VERSION=$(grep -o 'versionName="[^"]*' AndroidManifest.xml | cut -d'"' -f2)
 APK="$OUT/NotificationShadeWidget-$VERSION.apk"
-KS=release.keystore
-if [ ! -f "$KS" ]; then
-  keytool -genkeypair -keystore "$KS" -storepass notificationshadewidget -keypass notificationshadewidget \
-          -alias notificationshadewidget -keyalg RSA -keysize 2048 -validity 10000 \
-          -dname "CN=Notification Shade Widget" >/dev/null 2>&1
-fi
-apksigner sign --ks "$KS" --ks-pass pass:notificationshadewidget --key-pass pass:notificationshadewidget \
-          --min-sdk-version 34 --out "$APK" "$OUT/aligned.apk"
+apksigner sign --ks "$SIGN_KS" --ks-pass "pass:$SIGN_PASS" --key-pass "pass:$SIGN_PASS" \
+    --ks-key-alias "$SIGN_ALIAS" --min-sdk-version 34 --out "$APK" "$OUT/aligned.apk"
 apksigner verify --verbose "$APK" | head -5
 ls -la "$APK"
