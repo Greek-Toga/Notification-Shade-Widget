@@ -25,6 +25,8 @@ echo "== package"
 zipalign -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 echo "== sign"
+VERSION=$(grep -o 'versionName="[^"]*' AndroidManifest.xml | cut -d'"' -f2)
+APK="$OUT/NotificationShadeWidget-$VERSION.apk"
 KS=release.keystore
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -storepass notificationshadewidget -keypass notificationshadewidget \
@@ -32,6 +34,6 @@ if [ ! -f "$KS" ]; then
           -dname "CN=Notification Shade Widget" >/dev/null 2>&1
 fi
 apksigner sign --ks "$KS" --ks-pass pass:notificationshadewidget --key-pass pass:notificationshadewidget \
-          --min-sdk-version 34 --out "$OUT/NotificationShadeWidget.apk" "$OUT/aligned.apk"
-apksigner verify --verbose "$OUT/NotificationShadeWidget.apk" | head -5
-ls -la "$OUT/NotificationShadeWidget.apk"
+          --min-sdk-version 34 --out "$APK" "$OUT/aligned.apk"
+apksigner verify --verbose "$APK" | head -5
+ls -la "$APK"
