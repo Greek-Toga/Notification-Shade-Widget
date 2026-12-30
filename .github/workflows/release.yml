@@ -1,31 +1,45 @@
-# Publishes a GitHub release with the APK attached whenever dist/NotificationShadeWidget.apk changes on main.
-# The version number comes from versionName in AndroidManifest.xml.
 name: Release
+
+# Publishes a GitHub release whenever a new APK is added to apk/ on main.
+# The version comes from the file name: apk/NotificationShadeWidget-<version>.apk
+# The release notes come from .github/release-notes/v<version>.md
 on:
   push:
     branches: [main]
     paths:
-      - dist/NotificationShadeWidget.apk
-      - .github/workflows/release.yml
+      - "apk/**"
+      - ".github/workflows/release.yml"
   workflow_dispatch:
+
 permissions:
   contents: write
+
+env:
+  APP_NAME: "Notification Shade Widget"
+  APK_NAME: "NotificationShadeWidget"
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish release
+      - name: Create the release with the newest APK
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          VERSION=$(grep -oP 'android:versionName="\K[^"]+' AndroidManifest.xml)
+          APK=$(ls apk/"$APK_NAME"-*.apk | sort -V | tail -n 1)
+          FILE=$(basename "$APK")
+          VERSION=${FILE#"$APK_NAME"-}
+          VERSION=${VERSION%.apk}
           TAG="v$VERSION"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/NotificationShadeWidget.apk --clobber
+          if gh release view "$TAG" --json assets --jq '.assets[].name' > assets.txt 2>/dev/null; then
+            # The release is already there: add the APK only if it's missing, never replace one.
+            grep -qxF "$FILE" assets.txt || gh release upload "$TAG" "$APK"
+            exit 0
+          fi
+          NOTES=".github/release-notes/$TAG.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "$APP_NAME $VERSION" --notes-file "$NOTES" --latest
           else
-            gh release create "$TAG" dist/NotificationShadeWidget.apk \
-              --target "$GITHUB_SHA" \
-              --title "Notification Shade Widget $VERSION" \
-              --notes-file .github/release-notes.md --latest
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "$APP_NAME $VERSION" --generate-notes --latest
           fi
