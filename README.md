@@ -85,7 +85,10 @@ The app reads your notifications only to draw the widget. It has no internet per
 
 ## Building from source
 
-`build.sh` builds the APK with `aapt`, `javac`, `dx`, `zipalign` and `apksigner`. It expects Android platform jars at `/opt/asdk/android-34.jar` (resource linking) and `/opt/asdk/android-37.jar` (compiling), and a signing keystore at `release.keystore`, which is not included in this repository.
+`build.sh` builds the APK with `aapt`, `javac`, `dx`, `zipalign` and `apksigner`, without Gradle. It expects:
+
+- Android platform jars at `/opt/asdk/android-34.jar` (resource linking) and `/opt/asdk/android-37.jar` (compiling)
+- a signing keystore, given through the `SIGN_KS`, `SIGN_PASS` and `SIGN_ALIAS` environment variables. The release key isn't in this repository. A build signed with a different key can't update the release APK; uninstall it first.
 
 ## How it works
 
